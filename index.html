@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Live Count Dashboard</title>
+    <style>
+        body { font-family: Arial; padding: 20px; }
+        h2 { margin-bottom: 10px; }
+        table { border-collapse: collapse; width: 100%; margin-top: 20px; }
+        th, td { border: 1px solid #ccc; padding: 8px; text-align: center; }
+        th { background: #f2f2f2; }
+    </style>
+</head>
+<body>
+
+<h2>JEEMain 2026 – Live Count Dashboard</h2>
+<p>Auto-updating from Google Sheet</p>
+
+<table id="dataTable"></table>
+
+<script>
+const sheetURL = "https://docs.google.com/spreadsheets/d/1QMw3JP9U3agCI9mvUFK8VlH59Tz2wYF_3CQNPcMd4g4/export?format=csv&gid=754538838";
+
+async function loadData() {
+    const response = await fetch(sheetURL);
+    const csv = await response.text();
+    const rows = csv.trim().split("\n").map(r => r.split(","));
+
+    const table = document.getElementById("dataTable");
+    table.innerHTML = "";
+
+    // Build table
+    rows.forEach((row, i) => {
+        const tr = document.createElement("tr");
+        row.forEach(cell => {
+            const td = document.createElement(i === 0 ? "th" : "td");
+            td.textContent = cell;
+            tr.appendChild(td);
+        });
+        table.appendChild(tr);
+    });
+}
+
+// Load immediately
+loadData();
+
+// Refresh every 60 seconds
+setInterval(loadData, 60000);
+</script>
+
+</body>
+</html>
